@@ -1,0 +1,165 @@
+### ========== USER QUERIES ==========
+
+### Get all users
+POST http://localhost:4000/graphql
+Content-Type: application/json
+
+{
+  "query": "{ getAllUsers { id name email posts { id title } } }"
+}
+
+### Get user by ID
+POST http://localhost:4000/graphql
+Content-Type: application/json
+
+{
+  "query": "{ getUserById(id: \"1\") { id name email posts { id title } } }"
+}
+
+### ========== POST QUERIES ==========
+
+### Get all posts
+POST http://localhost:4000/graphql
+Content-Type: application/json
+
+{
+  "query": "{ getAllPosts { id title content user { name } comments { text } } }"
+}
+
+### Get post by ID
+POST http://localhost:4000/graphql
+Content-Type: application/json
+
+{
+  "query": "{ getPostById(id: \"1\") { id title content user { name email } comments { id text } } }"
+}
+
+### ========== COMMENT QUERIES ==========
+
+### Get all comments
+POST http://localhost:4000/graphql
+Content-Type: application/json
+
+{
+  "query": "{ getAllComments { id text user { name } post { title } } }"
+}
+
+### Get comment by ID
+POST http://localhost:4000/graphql
+Content-Type: application/json
+
+{
+  "query": "{ getCommentById(id: \"1\") { id text user { name } post { title } } }"
+}
+
+### ========== RELATIONSHIP QUERIES ==========
+
+### Get all posts by a specific user
+POST http://localhost:4000/graphql
+Content-Type: application/json
+
+{
+  "query": "{ postsByUser(userId: \"1\") { id title content } }"
+}
+
+### Get the user that a specific post belongs to
+POST http://localhost:4000/graphql
+Content-Type: application/json
+
+{
+  "query": "{ postUser(postId: \"1\") { id name email } }"
+}
+
+### Get all comments related to a specific post
+POST http://localhost:4000/graphql
+Content-Type: application/json
+
+{
+  "query": "{ commentsByPost(postId: \"1\") { id text user { name } } }"
+}
+
+### Get the post that a specific comment belongs to
+POST http://localhost:4000/graphql
+Content-Type: application/json
+
+{
+  "query": "{ commentPost(commentId: \"1\") { id title content } }"
+}
+
+### ========== USER MUTATIONS ==========
+
+### Add a new user
+POST http://localhost:4000/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { addUser(name: \"Charlie\", email: \"charlie@example.com\") { id name email } }"
+}
+
+### Update a user
+POST http://localhost:4000/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { updateUser(id: \"1\", name: \"Alice Updated\") { id name email } }"
+}
+
+### Delete a user
+POST http://localhost:4000/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { deleteUser(id: \"3\") { id name } }"
+}
+
+### ========== POST MUTATIONS ==========
+
+### Add a new post
+POST http://localhost:4000/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { addPost(title: \"New Post\", content: \"Test content\", userId: \"1\") { id title content user { name } } }"
+}
+
+### Update a post
+POST http://localhost:4000/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { updatePost(id: \"1\", title: \"Updated Title\") { id title content } }"
+}
+
+### Delete a post
+POST http://localhost:4000/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { deletePost(id: \"4\") { id title } }"
+}
+
+### ========== COMMENT MUTATIONS ==========
+
+### Add a new comment
+POST http://localhost:4000/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { addComment(text: \"Nice post!\", userId: \"2\", postId: \"1\") { id text user { name } post { title } } }"
+}
+
+### Update a comment
+POST http://localhost:4000/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { updateComment(id: \"1\", text: \"Updated comment\") { id text } }"
+}
+
+### Delete a comment
+POST http://localhost:4000/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { deleteComment(id: \"4\") { id text } }"
+}
